@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freight Invoice Audit Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-content">
+            <div class="header-text">
+                <h1>
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                    </svg>
+                    Freight Invoice Audit Agent
+                </h1>
+                <p>Upload contract, invoice &amp; shipment PDFs for AI-powered freight audit validation</p>
+            </div>
+            <div class="header-badge">
+                <span></span>
+                Backend Connected
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Global Dashboard Stats -->
+        <section class="card" id="stats-section">
+            <h2 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                Audit Dashboard
+            </h2>
+            <div class="summary-grid" id="global-stats">
+                <div class="summary-card summary-total">
+                    <div class="summary-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                    </div>
+                    <div class="summary-info">
+                        <span class="summary-val" id="stat-invoices">—</span>
+                        <span class="summary-lbl">Total Invoices</span>
+                    </div>
+                </div>
+                <div class="summary-card summary-total">
+                    <div class="summary-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    </div>
+                    <div class="summary-info">
+                        <span class="summary-val" id="stat-audits">—</span>
+                        <span class="summary-lbl">Audit Checks</span>
+                    </div>
+                </div>
+                <div class="summary-card summary-passed">
+                    <div class="summary-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    </div>
+                    <div class="summary-info">
+                        <span class="summary-val" id="stat-passed">—</span>
+                        <span class="summary-lbl">Passed</span>
+                    </div>
+                </div>
+                <div class="summary-card summary-failed">
+                    <div class="summary-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                    </div>
+                    <div class="summary-info">
+                        <span class="summary-val" id="stat-failed">—</span>
+                        <span class="summary-lbl">Failed</span>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span class="progress-title">Overall Pass Rate</span>
+                    <span class="progress-percent" id="pass-rate">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="pass-rate-bar"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="card upload-section-card">
+            <h2 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+                Upload Documents
+            </h2>
+            <div class="upload-grid">
+                <div class="upload-box" id="upload-contract" data-type="contract">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+                    <span class="upload-label">Contract PDF</span>
+                    <span class="upload-hint">Drag &amp; drop or click to browse</span>
+                    <span class="file-status" id="status-contract">No file selected</span>
+                    <span class="file-details" id="details-contract"></span>
+                    <input type="file" accept=".pdf,application/pdf" data-field="contract">
+                </div>
+                <div class="upload-box" id="upload-invoice" data-type="invoice">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+                    <span class="upload-label">Invoice PDF</span>
+                    <span class="upload-hint">Drag &amp; drop or click to browse</span>
+                    <span class="file-status" id="status-invoice">No file selected</span>
+                    <span class="file-details" id="details-invoice"></span>
+                    <input type="file" accept=".pdf,application/pdf" data-field="invoice">
+                </div>
+                <div class="upload-box" id="upload-shipment" data-type="shipment">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+                    <span class="upload-label">Shipment PDF</span>
+                    <span class="upload-hint">Drag &amp; drop or click to browse</span>
+                    <span class="file-status" id="status-shipment">No file selected</span>
+                    <span class="file-details" id="details-shipment"></span>
+                    <input type="file" accept=".pdf,application/pdf" data-field="shipment">
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="btn btn-primary" id="audit-btn" disabled>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    Run Audit
+                </button>
+            </div>
+        </section>
+
+        <!-- Audit Results (shown after audit) -->
+        <section class="dashboard-results" id="results-section">
+            <section class="card">
+                <h2 class="card-title">Current Audit Summary</h2>
+                <div class="summary-grid" id="audit-summary"></div>
+            </section>
+
+            <section class="card">
+                <h2 class="card-title">Extracted Information</h2>
+                <div class="extracted-info-grid" id="extracted-info"></div>
+            </section>
+
+            <section class="card">
+                <div class="results-section-header">
+                    <h2 class="card-title" style="margin-bottom: 0; border: none; padding: 0;">Audit Rule Results</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-secondary" id="expand-all-btn">Expand All</button>
+                        <button class="btn btn-secondary" id="collapse-all-btn">Collapse All</button>
+                    </div>
+                </div>
+                <div id="rule-results"></div>
+            </section>
+
+            <div class="report-callout" id="report-callout">
+                <div class="report-callout-text">
+                    <h3>Audit Report Ready</h3>
+                    <p id="report-filename">Download the generated PDF audit report for this invoice.</p>
+                </div>
+                <button class="btn btn-primary" id="download-report-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                    Download PDF Report
+                </button>
+            </div>
+        </section>
+
+        <!-- Audit History -->
+        <section class="card" id="history-section">
+            <div class="results-section-header">
+                <h2 class="card-title" style="margin-bottom: 0; border: none; padding: 0;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+                    Audit History
+                </h2>
+                <button class="btn btn-secondary" id="refresh-history-btn">Refresh</button>
+            </div>
+            <div id="history-list" class="history-list">
+                <p class="history-empty">Loading history...</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-container">
+            <div class="spinner-ring">
+                <div></div><div></div><div></div><div></div>
+            </div>
+            <h3 class="loading-title">Running Audit</h3>
+            <p class="loading-msg" id="loading-msg">Uploading documents...</p>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

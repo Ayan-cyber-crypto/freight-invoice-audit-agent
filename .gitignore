@@ -1,0 +1,9 @@
+myenv/
+__pycache__/
+*.pyc
+.env
+reports/
+uploads/
+*.db
+.vscode/
+.idea/
